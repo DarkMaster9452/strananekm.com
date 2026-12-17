@@ -279,8 +279,6 @@ footer a:hover, footer button:hover { color: var(--ink); }
 @keyframes morph { 0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; } 25% { border-radius: 61% 39% 45% 55% / 58% 36% 64% 42%; } 50% { border-radius: 38% 62% 37% 63% / 49% 63% 37% 51%; } 75% { border-radius: 55% 45% 60% 40% / 37% 55% 45% 63%; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-@keyframes drift2 { 0% { transform: scale(1.01); } 100% { transform: scale(1.05) translate(-.8%, .4%); } }
-.drift2 { animation: drift2 30s ease-in-out infinite alternate; }
 @keyframes pwob { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.06); } }
 .pw { animation: pwob 2.6s ease-in-out infinite; transition: filter .2s; }
 .pl:hover .pw { filter: drop-shadow(0 4px 6px rgba(47,75,255,.6)); }
@@ -310,7 +308,7 @@ footer a:hover, footer button:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pw, .drift2, .ring, .bfly, .btilt, .wl, .wr, .blob, .blobwrap, .ltr { animation: none !important; }
+  .pw, .ring, .bfly, .btilt, .wl, .wr, .blob, .blobwrap, .ltr { animation: none !important; }
   .hi::before { animation: none; transform: rotate(-2deg) scaleX(1); }
   .rv { animation: none !important; }
 }
@@ -339,3 +337,21 @@ footer a:hover, footer button:hover { color: var(--ink); }
   .tip { left: 12px; top: 12px; }
   .chip-clock { right: 12px; top: 12px; }
 }
+
+/* Pyro & Vantra — náhľad s „prekliknutím“: kurzor najprv klikne cez úvodné obrazovky, potom sa web posunie */
+.flow .full { transition: transform 7s cubic-bezier(.45,0,.55,1); }
+.flow.scroll .full { transform: translateY(calc(-100% + 100cqh)); }
+.flow.rst .full { transition: none; }
+.flow .st { position: absolute; inset: 0; z-index: 1; transition: opacity .45s ease; }
+.flow .st.gone { opacity: 0; }
+.flow .pdots i { position: absolute; top: 40.06%; width: 1.11cqw; height: 1.11cqw; border-radius: 50%; background: #E50914; transform: translate(-50%, -50%) scale(0); transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+.flow .pdots i:nth-child(1) { left: 68.37%; } .flow .pdots i:nth-child(2) { left: 70.45%; }
+.flow .pdots i:nth-child(3) { left: 72.53%; } .flow .pdots i:nth-child(4) { left: 74.62%; }
+.flow .pdots i.f { transform: translate(-50%, -50%) scale(1); }
+.flow .cur { position: absolute; z-index: 3; left: 52%; top: 104%; width: max(16px, 2.4cqw); opacity: 0; pointer-events: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); transition: left .9s cubic-bezier(.6,0,.25,1), top .9s cubic-bezier(.6,0,.25,1), opacity .3s; }
+.flow.on .cur { opacity: 1; }
+.flow .cur svg { display: block; width: 100%; height: auto; transform-origin: 0 0; transition: transform .12s; }
+.flow .cur.press svg { transform: scale(.8); }
+.flow .rip { position: absolute; z-index: 2; width: 7cqw; height: 7cqw; margin: -3.5cqw 0 0 -3.5cqw; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); pointer-events: none; animation: rip .55s ease-out forwards; }
+@keyframes rip { from { transform: scale(.15); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .flow .cur, .flow .rip { display: none; } }

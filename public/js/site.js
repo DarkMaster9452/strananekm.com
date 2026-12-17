@@ -263,6 +263,63 @@
     requestAnimationFrame(marquee);
   })();
 
+  /* ================= náhľady Pyro & Vantra =================
+     Kurzor sa najprv preklikne cez úvodné obrazovky (výber pizzerie / profil Admin + PIN 1111),
+     potom sa celý web posunie. Na desktope pri hoveri okna, na dotykových zariadeniach keď je okno vidno.
+     Pozície sú v % obrázku 1440×900, z ktorého sú screenshoty. */
+  const FLOWS = {
+    pyro: [['move', 32.4, 78.2], ['click'], ['hide', 1], ['scroll']],
+    vantra: [['move', 71.9, 42.1], ['click'], ['hide', 1], ['wait', 300], ['move', 70.35, 50.1],
+      ['click'], ['dot', 0], ['click'], ['dot', 1], ['click'], ['dot', 2], ['click'], ['dot', 3], ['wait', 350], ['hide', 2], ['scroll']],
+  };
+  $$('.flow').forEach((f) => {
+    const steps = FLOWS[f.dataset.flow];
+    if (!steps || reduced) return;
+    const cur = $('.cur', f), dots = $$('.pdots i', f), sts = $$('.st', f);
+    let run = 0;
+    const sleep = (ms, id) => new Promise((ok, no) => setTimeout(() => (id === run ? ok() : no()), ms));
+    const reset = () => {
+      run++;
+      f.classList.add('rst');
+      f.classList.remove('on', 'scroll');
+      sts.forEach((s) => s.classList.remove('gone'));
+      dots.forEach((d) => d.classList.remove('f'));
+      cur.style.left = cur.style.top = '';
+      void f.offsetWidth;
+      f.classList.remove('rst');
+    };
+    const tap = () => {
+      const r = document.createElement('span');
+      r.className = 'rip';
+      r.style.left = cur.style.left; r.style.top = cur.style.top;
+      f.appendChild(r);
+      r.addEventListener('animationend', () => r.remove());
+    };
+    const play = async () => {
+      reset();
+      const id = run;
+      f.classList.add('on');
+      try {
+        await sleep(300, id);
+        for (const [k, a, b] of steps) {
+          if (k === 'move') { cur.style.left = a + '%'; cur.style.top = b + '%'; await sleep(950, id); }
+          else if (k === 'click') { cur.classList.add('press'); tap(); await sleep(130, id); cur.classList.remove('press'); await sleep(170, id); }
+          else if (k === 'dot') { dots[a].classList.add('f'); await sleep(110, id); }
+          else if (k === 'hide') { $(`.st[data-st="${a}"]`, f).classList.add('gone'); await sleep(500, id); }
+          else if (k === 'wait') await sleep(a, id);
+          else if (k === 'scroll') { f.classList.remove('on'); f.classList.add('scroll'); }
+        }
+      } catch { /* prerušené — myš odišla */ }
+    };
+    if (matchMedia('(hover: hover)').matches) {
+      const proj = f.closest('.proj');
+      proj.addEventListener('mouseenter', play);
+      proj.addEventListener('mouseleave', reset);
+    } else {
+      new IntersectionObserver(([e]) => (e.isIntersecting ? play() : reset()), { threshold: 0.6 }).observe(f);
+    }
+  });
+
   /* ================= modaly ================= */
   let lastFocus = null;
   function openModal(m) { lastFocus = document.activeElement; m.hidden = false; document.body.style.overflow = 'hidden'; const f = m.querySelector('[data-close]'); if (f) f.focus(); }
