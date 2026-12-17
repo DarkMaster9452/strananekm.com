@@ -339,3 +339,21 @@ footer a:hover, footer button:hover { color: var(--ink); }
   .tip { left: 12px; top: 12px; }
   .chip-clock { right: 12px; top: 12px; }
 }
+
+/* Pyro & Vantra — náhľad s „prekliknutím“: kurzor najprv klikne cez úvodné obrazovky, potom sa web posunie */
+.flow .full { transition: transform 7s cubic-bezier(.45,0,.55,1); }
+.flow.scroll .full { transform: translateY(calc(-100% + 100cqh)); }
+.flow.rst .full { transition: none; }
+.flow .st { position: absolute; inset: 0; z-index: 1; transition: opacity .45s ease; }
+.flow .st.gone { opacity: 0; }
+.flow .pdots i { position: absolute; top: 40.06%; width: 1.11cqw; height: 1.11cqw; border-radius: 50%; background: #E50914; transform: translate(-50%, -50%) scale(0); transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+.flow .pdots i:nth-child(1) { left: 68.37%; } .flow .pdots i:nth-child(2) { left: 70.45%; }
+.flow .pdots i:nth-child(3) { left: 72.53%; } .flow .pdots i:nth-child(4) { left: 74.62%; }
+.flow .pdots i.f { transform: translate(-50%, -50%) scale(1); }
+.flow .cur { position: absolute; z-index: 3; left: 52%; top: 104%; width: max(16px, 2.4cqw); opacity: 0; pointer-events: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); transition: left .9s cubic-bezier(.6,0,.25,1), top .9s cubic-bezier(.6,0,.25,1), opacity .3s; }
+.flow.on .cur { opacity: 1; }
+.flow .cur svg { display: block; width: 100%; height: auto; transform-origin: 0 0; transition: transform .12s; }
+.flow .cur.press svg { transform: scale(.8); }
+.flow .rip { position: absolute; z-index: 2; width: 7cqw; height: 7cqw; margin: -3.5cqw 0 0 -3.5cqw; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); pointer-events: none; animation: rip .55s ease-out forwards; }
+@keyframes rip { from { transform: scale(.15); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .flow .cur, .flow .rip { display: none; } }
