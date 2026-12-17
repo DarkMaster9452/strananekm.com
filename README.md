@@ -37,7 +37,7 @@ prvky so `data-t="kľúč"` sa pri prepnutí prepíšu.
 | premenná | načo |
 | --- | --- |
 | `RESEND_API_KEY` | e-maily z formulára (resend.com → API Keys) |
-| `CONTACT_TO` | kam správy chodia (predvolená je adresa v `api/contact.js`) |
+| `CONTACT_TO` | kam správy chodia — predvolene `strananekm@gmail.com`, netreba nastavovať |
 | `CONTACT_FROM` | odosielateľ; bez overenej domény v Resende nechaj `Portfólio <onboarding@resend.dev>` — vtedy Resend doručí len na e-mail tvojho Resend účtu |
 | `DATABASE_URL` | Neon Postgres — počítadlo klikačky + záloha správ a limit 1 správa / 10 min z jednej IP |
 | `IP_SALT` | soľ na hash IP (stará `GUESTBOOK_SALT` funguje tiež) |
