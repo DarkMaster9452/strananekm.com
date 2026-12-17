@@ -99,7 +99,7 @@
   const CERTS = [
     ['Claude Code in action', 'Claude Academy (Anthropic)', { sk: '12/2026', en: 'Dec 2026' }, 'https://academy.claude.com/verify/00ff632dac3173ee490a3272d6311582'],
     ['Introduction to Claude Cowork', 'Claude Academy (Anthropic)', { sk: '08/2026', en: 'Aug 2026' }, 'https://academy.claude.com/verify/f12a4434bd083cd7885dcbda446e364b'],
-    ['CCNA: Switching, Routing, and Wireless Essentials', 'Cisco Networking Academy', { sk: '06/2026', en: 'Jun 2026' }, null],
+    ['CCNA: Switching, Routing, and Wireless Essentials', 'Cisco Networking Academy', { sk: '01/2025', en: 'Jan 2025' }, 'https://www.credly.com/badges/1c4078bb-51ce-44c5-89d0-552ab8a4c92a/public_url'],
     ['IT Essentials', 'Cisco Networking Academy', { sk: '04/2024', en: 'Apr 2024' }, null],
   ];
   const GAL = ['prehlad', 'zakazky', 'zakazka-udaje', 'zakazka-prace', 'zakaznici', 'sklad', 'statistiky', 'nastavenia'];
