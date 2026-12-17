@@ -1,25 +1,16 @@
 {
   "name": "strananek-portfolio",
-  "type": "module",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
+  "type": "module",
+  "description": "Portfólio Martina Straňaneka — čisté HTML, CSS a JS + tri malé Vercel funkcie.",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check"
+    "dev": "vercel dev"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@astrojs/vercel": "^8.2.10",
-    "@fontsource-variable/space-grotesk": "^5.2.5",
-    "@fontsource/jetbrains-mono": "^5.2.5",
-    "@neondatabase/serverless": "^1.0.1",
-    "astro": "^5.13.5"
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@types/node": "^26.4.0",
-    "typescript": "^5.9.3"
+    "@neondatabase/serverless": "^1.0.1"
   }
 }
