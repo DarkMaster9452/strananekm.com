@@ -359,3 +359,23 @@ footer a:hover, footer button:hover { color: var(--ink); }
 /* logo vedľa názvu projektu */
 .proj h3.has-logo { display: flex; align-items: center; gap: 14px; }
 .proj h3 .plogo { height: .95em; width: auto; flex: none; display: block; }
+
+/* ---------- hra: jemné hviezdy v pozadí + mikroanimácie ---------- */
+.game { position: relative; }
+.game .wrap { position: relative; z-index: 1; }
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.game .r { isolation: isolate; }
+.orbit { position: absolute; left: 50%; top: 50%; width: 380px; height: 380px; margin: -190px 0 0 -190px; border-radius: 50%; pointer-events: none; animation: spin 28s linear infinite; z-index: -1; }
+.orbit i { position: absolute; left: 50%; top: -2px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--lime); opacity: .75; box-shadow: 0 0 10px 1px rgba(198,244,50,.55); }
+.orbit.o2 { width: 450px; height: 450px; margin: -225px 0 0 -225px; animation-duration: 46s; animation-direction: reverse; }
+.orbit.o2 i { background: #8FA0FF; box-shadow: 0 0 10px 1px rgba(143,160,255,.55); opacity: .6; }
+.blobwrap::before { content: ''; position: absolute; inset: -70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(47,75,255,.30), transparent); animation: glow 5.5s ease-in-out infinite; pointer-events: none; z-index: -1; }
+@keyframes glow { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
+.counter .big { transform-origin: left center; }
+#gTotal.tick { animation: tick .32s cubic-bezier(.3,1.6,.5,1); }
+@keyframes tick { 0% { transform: scale(1); } 35% { transform: scale(1.045); color: var(--lime); } 100% { transform: scale(1); } }
+.lvl .fill { position: relative; overflow: hidden; }
+.lvl .fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.38) 50%, transparent 70%); transform: translateX(-100%); animation: shine 3.4s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@media (max-width: 700px) { .orbit { width: 300px; height: 300px; margin: -150px 0 0 -150px; } .orbit.o2 { width: 350px; height: 350px; margin: -175px 0 0 -175px; } }
+@media (prefers-reduced-motion: reduce) { .orbit, .blobwrap::before, .lvl .fill::after, #gTotal.tick { animation: none !important; } }

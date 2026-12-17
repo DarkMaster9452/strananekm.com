@@ -401,6 +401,7 @@
   }
   let toastT, shakeT;
   function celebrate(text) {
+    pokeStars(1, true);
     const t = $('#gToast'); t.textContent = text; t.hidden = false;
     t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop');
     clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2400);
@@ -434,6 +435,8 @@
     gBtn.classList.add('press'); setTimeout(() => gBtn.classList.remove('press'), 90);
     const st = $('#gStreak');
     if (combo >= 10) { st.textContent = L.streak + combo; if (st.hidden) { st.hidden = false; } } else st.hidden = true;
+    pokeStars(0.22);
+    tickTotal();
     renderGame();
     scheduleFlush();
   }
@@ -476,6 +479,67 @@
   addEventListener('pagehide', () => {
     if (online && pending && navigator.sendBeacon) navigator.sendBeacon('/api/clicks', new Blob([JSON.stringify({ n: pending })], { type: 'application/json' }));
   });
+
+  /* ---- hviezdy v pozadí hry: málo, nenápadné, jemne blikajú a pomaly plávajú; klik ich na chvíľu rozsvieti ---- */
+  const sCv = $('#gStars'), sCtx = sCv.getContext('2d');
+  let stars = [], sW = 0, sH = 0, starBoost = 0, shoot = null, nextShoot = 0, starsOn = false, sLast = 0, sRaf = 0;
+  function seedStars() {
+    const r = gSec.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    sW = r.width; sH = r.height;
+    sCv.width = Math.round(sW * dpr); sCv.height = Math.round(sH * dpr);
+    sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, Math.max(26, (sW * sH) / 26000)));
+    stars = Array.from({ length: n }, () => {
+      const q = Math.random();
+      return { x: Math.random() * sW, y: Math.random() * sH, z: 0.3 + Math.random() * 0.7, r: 0.4 + Math.random() * 1.1,
+        ph: Math.random() * 6.28, sp: 0.25 + Math.random() * 0.7, c: q < 0.1 ? '198,244,50' : q < 0.32 ? '143,160,255' : '255,255,255' };
+    });
+    drawStars(0, true);
+  }
+  function drawStars(dt, still) {
+    sCtx.clearRect(0, 0, sW, sH);
+    const t = performance.now() / 1000;
+    for (const s of stars) {
+      if (!still) { s.x -= s.z * 5 * dt; s.y -= s.z * 1.6 * dt; if (s.x < -2) s.x = sW + 2; if (s.y < -2) s.y = sH + 2; }
+      const tw = still ? 0.8 : 0.55 + 0.45 * Math.sin(t * s.sp * 2 + s.ph);
+      const a = Math.min(1, (0.22 + 0.42 * s.z) * tw * (1 + starBoost * 1.3));
+      sCtx.fillStyle = `rgba(${s.c},${a.toFixed(3)})`;
+      sCtx.beginPath(); sCtx.arc(s.x, s.y, s.r * (1 + starBoost * 0.25), 0, 6.283); sCtx.fill();
+    }
+    if (shoot) {
+      shoot.life -= dt;
+      if (shoot.life <= 0) shoot = null;
+      else {
+        shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt;
+        const k = Math.max(0, shoot.life / shoot.max), g = sCtx.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 0.16, shoot.y - shoot.vy * 0.16);
+        g.addColorStop(0, `rgba(255,255,255,${(0.75 * k).toFixed(3)})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+        sCtx.strokeStyle = g; sCtx.lineWidth = 1.4; sCtx.beginPath();
+        sCtx.moveTo(shoot.x, shoot.y); sCtx.lineTo(shoot.x - shoot.vx * 0.16, shoot.y - shoot.vy * 0.16); sCtx.stroke();
+      }
+    }
+  }
+  function launchShoot() {
+    shoot = { x: sW * (0.45 + Math.random() * 0.5), y: sH * (0.05 + Math.random() * 0.3), vx: -(340 + Math.random() * 120), vy: 150 + Math.random() * 70, life: 0.9, max: 0.9 };
+  }
+  function starLoop(ts) {
+    sRaf = 0;
+    if (!starsOn || document.hidden) return;
+    const dt = Math.min(0.1, (ts - sLast) / 1000); sLast = ts;
+    starBoost = Math.max(0, starBoost - dt * 1.6);
+    nextShoot -= dt;
+    if (nextShoot <= 0) { if (!shoot) launchShoot(); nextShoot = 13 + Math.random() * 10; }
+    drawStars(dt, false);
+    sRaf = requestAnimationFrame(starLoop);
+  }
+  function startStars() { if (!sRaf && starsOn && !reduced) { sLast = performance.now(); sRaf = requestAnimationFrame(starLoop); } }
+  function pokeStars(amount, big) { starBoost = Math.min(1, starBoost + amount); if (big && !reduced && !shoot) launchShoot(); }
+  function tickTotal() {
+    if (reduced) return;
+    const el = $('#gTotal'); el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+  }
+  new ResizeObserver(seedStars).observe(gSec);
+  new IntersectionObserver((es) => { starsOn = es[0].isIntersecting; startStars(); }).observe(gSec);
+  document.addEventListener('visibilitychange', startStars);
 
   /* ================= kontakt ================= */
   const form = $('#form'), fName = $('#fName'), fEmail = $('#fEmail'), send = $('#fSend'), err = $('#fErr');
