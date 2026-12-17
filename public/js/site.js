@@ -18,7 +18,7 @@
       p1tag: 'Vlastný produkt', p2tag: 'Klient', p4tag: 'Koncept',
       p1line: 'Program, ktorý vedie celý autoservis — od zákazky po faktúru. Aj s webom, predajom cez Stripe a licenciami.',
       p2line: 'Web firmy na výkopy a demolácie v Rajeckej doline. Služby, postup v štyroch krokoch a kontakt na jeden klik.',
-      p3line: 'Objednávky pre dve pizzerie pod jednou značkou — customizér so živou cenou, košík s kupónmi a checkout.',
+      p3line: 'Objednávky pre dve pizzerie pod jednou značkou — customizér so živou cenou, košík s kupónmi, checkout a plný admin s rolami pre zamestnancov.',
       p4line: 'Rozhranie streamovacej platformy na úrovni veľkých hráčov — cinematický hero a plynulé prehliadanie.',
       gameTitle: 'Klikni. Ešte raz. A\u00a0ešte.', gAll: 'Kliky za celý čas · všetci', gLevel: 'Level', gBtn: 'KLIK', gBtnLabel: 'Klikni a získaj body', gToNext: 'do ďalšieho levelu', newLevel: 'Nový level: ', streak: 'séria ',
       ctTitle: 'Napíšte mi', f1: 'Ahoj Martin, volám sa', f2: 'a potrebujem', f3: '. Rozpočet mám', f4: 'a chcem to', f5: '. Ozvi sa mi na',
@@ -30,7 +30,7 @@
       orMail: 'Radšej klasicky? Píšte na', made: 'Ručne navrhnuté a postavené na Slovensku.',
       cvPdf: 'Stiahnuť PDF', giftHint: 'chyť ma', cvFloatLabel: 'Motýľ — stiahne a otvorí životopis v PDF', close: 'Zavrieť',
       cvProfile: 'Profil', age: '18 rokov', cvEdu: 'Vzdelanie', cvEduSchool: 'Stredná priemyselná škola informačných technológií', cvEduPlace: 'Kysucké Nové Mesto', cvEduNote: 'Maturita 2027 · študujem posledný ročník', cvHob: 'Čo ma baví',
-      cvCerts: 'Certifikáty', certDates: ['12/2026', '08/2026'], cvServices: 'Čo robím', cvSkills: 'Zručnosti', cvProjects: 'Vybrané projekty',
+      cvCerts: 'Certifikáty', cvServices: 'Čo robím', cvSkills: 'Zručnosti', cvProjects: 'Vybrané projekty',
       cvProfileText: 'Spájam dizajn a inžinierstvo do produktov, ktoré vyzerajú draho, načítajú sa rýchlo a nerozbijú sa. Robím od prvého wireframu po posledný deploy. Okrem kódu ma baví dizajn, animácie, lyžovanie a objavovanie sveta.',
       cvHobList: ['Dizajn a typografia', 'Animácie a mikrointerakcie', 'Budovanie vlastných produktov', 'Lyžovanie', 'Objavovanie sveta'],
       steps: ['01 Ozvete sa', '02 Dohodneme rozsah', '03 Dizajn a vývoj', '04 Spustenie'],
@@ -40,7 +40,7 @@
       skillH: ['Jazyky', 'Frontend', 'Štýlovanie & pohyb', 'Backend & API', 'Databázy', 'Nástroje & nasadenie'],
       cvProj: [
         ['GridServis', 'Produkt, dizajn, vývoj a predaj', 'Program pre Windows, ktorý vedie celý autoservis — zákazky, zákazníkov, sklad dielov, cenník prác, doklady aj štatistiky. Popri programe som postavil aj web, predaj cez Stripe a vydávanie licencií.'],
-        ['Pyro & Polomárik', 'Dizajn + full-stack vývoj', 'Objednávková platforma pre dve pizzerie pod jednou značkou. Výber podniku, filtrovateľné menu, customizér pizze so živým prepočtom ceny, košík s kupónmi a kompletný checkout.'],
+        ['Pyro & Polomárik', 'Dizajn + full-stack vývoj', 'Objednávková platforma pre dve pizzerie pod jednou značkou. Výber podniku, filtrovateľné menu, customizér pizze so živým prepočtom ceny, košík s kupónmi a kompletný checkout. Plnohodnotná administrácia s rolami a prístupmi pre zamestnancov.'],
         ['DRAVIO s.r.o.', 'Dizajn + vývoj · klientsky web', 'Web firmy na výkopové a demolačné práce v Rajeckej doline. Prehľad služieb, jasný postup objednávky, realizácie a kontakt s bezplatnou obhliadkou.'],
         ['Vantra', 'Dizajn + vývoj · koncept', 'Koncept streamovacej platformy — rozhranie pre filmy a seriály s cinematickým heroom, trending rebríčkami, hodnoteniami a prehliadaním podľa kategórií.'],
       ],
@@ -60,7 +60,7 @@
       p1tag: 'Own product', p2tag: 'Client', p4tag: 'Concept',
       p1line: 'A program that runs a whole car workshop — from job to invoice. With the website, Stripe checkout and licensing too.',
       p2line: 'A site for an excavation and demolition company in the Rajec valley. Services, a four-step process and contact one tap away.',
-      p3line: 'Ordering for two pizzerias under one brand — a customizer with live pricing, a cart with coupons and checkout.',
+      p3line: 'Ordering for two pizzerias under one brand — a customizer with live pricing, a cart with coupons, checkout and a full admin with staff roles.',
       p4line: 'A streaming platform interface on par with the big players — a cinematic hero and smooth browsing.',
       gameTitle: 'Click. Again. And\u00a0again.', gAll: 'All-time clicks · everyone', gLevel: 'Level', gBtn: 'CLICK', gBtnLabel: 'Click to score points', gToNext: 'to next level', newLevel: 'New level: ', streak: 'streak ',
       ctTitle: 'Message me', f1: 'Hi Martin, my name is', f2: 'and I need', f3: '. My budget is', f4: 'and I want it', f5: '. Reach me at',
@@ -72,7 +72,7 @@
       orMail: 'Prefer plain email? Write to', made: 'Designed and built by hand in Slovakia.',
       cvPdf: 'Download PDF', giftHint: 'catch me', cvFloatLabel: 'Butterfly — downloads and opens the résumé as PDF', close: 'Close',
       cvProfile: 'Profile', age: '18 years old', cvEdu: 'Education', cvEduSchool: 'Secondary Technical School of Information Technology (SPŠ IT)', cvEduPlace: 'Kysucké Nové Mesto, Slovakia', cvEduNote: 'Graduating 2027 · final year', cvHob: 'What I enjoy',
-      cvCerts: 'Certificates', certDates: ['Dec 2026', 'Aug 2026'], cvServices: 'What I do', cvSkills: 'Skills', cvProjects: 'Selected projects',
+      cvCerts: 'Certificates', cvServices: 'What I do', cvSkills: 'Skills', cvProjects: 'Selected projects',
       cvProfileText: 'I combine design and engineering into products that look expensive, load fast and don’t break. I work from the first wireframe to the final deploy. Beyond code I’m into design, animation, skiing and exploring the world.',
       cvHobList: ['Design and typography', 'Animation and micro-interactions', 'Building my own products', 'Skiing', 'Exploring the world'],
       steps: ['01 You get in touch', '02 We agree the scope', '03 Design and build', '04 Launch'],
@@ -82,7 +82,7 @@
       skillH: ['Languages', 'Frontend', 'Styling & motion', 'Backend & APIs', 'Databases', 'Tools & deployment'],
       cvProj: [
         ['GridServis', 'Product, design, build and sales', 'A Windows program that runs a whole car workshop — jobs, customers, parts stock, labour pricing, documents and stats. Around the program I built the website, Stripe checkout and the licensing that issues the keys.'],
-        ['Pyro & Polomárik', 'Design + full-stack build', 'A multi-restaurant pizza ordering platform for two venues under one roof. Restaurant picker, filterable menu, a pizza customizer with live pricing, a cart with coupons and a full checkout.'],
+        ['Pyro & Polomárik', 'Design + full-stack build', 'A multi-restaurant pizza ordering platform for two venues under one roof. Restaurant picker, filterable menu, a pizza customizer with live pricing, a cart with coupons and a full checkout. A complete admin panel with roles and permissions for staff.'],
         ['DRAVIO s.r.o.', 'Design + build · client work', 'A website for an excavation and demolition company in the Rajec valley. Services, a clear booking flow, past jobs and contact details with a free site visit.'],
         ['Vantra', 'Design + build · concept', 'A streaming platform concept — a movie & TV interface with a cinematic hero, trending rails, ratings and category browsing.'],
       ],
@@ -95,7 +95,13 @@
   };
   const SKILLS = ['TypeScript · JavaScript · HTML · CSS', 'React · Next.js', 'Tailwind CSS · shadcn/ui · Framer Motion', 'Node.js · Express · Auth.js · Prisma', 'Neon · PostgreSQL', 'Vercel · Git · Figma'];
   // Overiteľné certifikáty z Claude Academy (Anthropic): [názov, overovací kód]
-  const CERTS = [['Claude Code in action', '00ff632dac3173ee490a3272d6311582'], ['Introduction to Claude Cowork', 'f12a4434bd083cd7885dcbda446e364b']];
+  // [názov, vydavateľ, dátum {sk, en}, overovací odkaz alebo null]
+  const CERTS = [
+    ['Claude Code in action', 'Claude Academy (Anthropic)', { sk: '12/2026', en: 'Dec 2026' }, 'https://academy.claude.com/verify/00ff632dac3173ee490a3272d6311582'],
+    ['Introduction to Claude Cowork', 'Claude Academy (Anthropic)', { sk: '08/2026', en: 'Aug 2026' }, 'https://academy.claude.com/verify/f12a4434bd083cd7885dcbda446e364b'],
+    ['CCNA: Switching, Routing, and Wireless Essentials', 'Cisco Networking Academy', { sk: '01/2025', en: 'Jan 2025' }, 'https://www.credly.com/badges/1c4078bb-51ce-44c5-89d0-552ab8a4c92a/public_url'],
+    ['IT Essentials', 'Cisco Networking Academy', { sk: '04/2024', en: 'Apr 2024' }, null],
+  ];
   const GAL = ['prehlad', 'zakazky', 'zakazka-udaje', 'zakazka-prace', 'zakaznici', 'sklad', 'statistiky', 'nastavenia'];
   // Popisky mapy: [sk, en, x %, y %] — pozície sedia na /img/map.webp (Web Mercator, stred Žilina).
   const MAPC = [['Slovensko', 'Slovakia', 57.17, 59.7], ['Česko', 'Czechia', 23.84, 19.78], ['Rakúsko', 'Austria', 18.84, 94.5], ['Maďarsko', 'Hungary', 59.67, 94.5], ['Ukrajina', 'Ukraine', 88.84, 70.57]];
@@ -106,7 +112,8 @@
   const fmt = (n) => Math.round(n).toLocaleString(lang === 'sk' ? 'sk-SK' : 'en-GB');
   const hm = (d) => d.toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Bratislava' });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const cvUrl = () => '/cv/' + L.cvFile;
+  const CV_V = '938286cf'; // doplní npm run stamp — nová verzia PDF = nová adresa, žiadna stará kópia z cache
+  const cvUrl = () => '/cv/' + L.cvFile + (CV_V ? '?v=' + CV_V : '');
 
   /* ================= jazyk ================= */
   const renders = [];
@@ -339,7 +346,10 @@
   $$('[data-open-cv]').forEach((b) => b.addEventListener('click', () => openModal(cv)));
   renders.push(() => {
     $('#cvHob').innerHTML = L.cvHobList.map((h) => `<span>${esc(h)}</span>`).join('');
-    $('#cvCerts').innerHTML = CERTS.map(([t, id], i) => `<a href="https://academy.claude.com/verify/${id}" target="_blank" rel="noopener"><b>${esc(t)}</b><span class="mono">Claude Academy (Anthropic) · ${esc(L.certDates[i])}</span><span class="ok mono">✓ ${lang === 'sk' ? 'overiť' : 'verify'} ↗</span></a>`).join('');
+    $('#cvCerts').innerHTML = CERTS.map(([t, by, d, url]) => {
+      const inner = `<b>${esc(t)}</b><span class="mono">${esc(by)} · ${esc(d[lang])}</span>`;
+      return url ? `<a href="${url}" target="_blank" rel="noopener">${inner}<span class="ok mono">✓ ${lang === 'sk' ? 'overiť' : 'verify'} ↗</span></a>` : `<div>${inner}</div>`;
+    }).join('');
     $('#cvServices').innerHTML = L.services.map(([h, p]) => `<p><b>${esc(h)}</b> — ${esc(p)}</p>`).join('');
     $('#cvSkills').innerHTML = L.skillH.map((h, i) => `<p><b>${esc(h)}:</b> <span class="mono">${esc(SKILLS[i])}</span></p>`).join('');
     $('#cvProjects').innerHTML = L.cvProj.map(([t, r, s]) => `<div><p class="t">${esc(t)} <span class="mono">· ${esc(r)} · 2026</span></p><p class="s">${esc(s)}</p></div>`).join('');

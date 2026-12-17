@@ -59,6 +59,16 @@ npx vercel dev
 Stránka sama osebe ide otvoriť aj cez ľubovoľný statický server nad `public/`
 (bez API: mapa vtedy ukáže zálohu lietadiel a hra počíta len lokálne).
 
+## Po zmene CSS, JS, obrázkov alebo PDF
+
+```bash
+npm run stamp
+```
+
+Skript pripíše k odkazom v `index.html` (a k PDF v `site.js`) verziu podľa obsahu
+súboru (`site.css?v=…`). Zmenený súbor tak dostane novú adresu a prehliadače
+nepoužijú starú kópiu z cache.
+
 ## Lietadlá
 
 `api/flights.js` sa pýta otvoreného API [adsb.fi](https://adsb.fi) (okruh 250 NM
