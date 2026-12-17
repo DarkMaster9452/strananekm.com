@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Portfólio Martina Straňaneka — čisté HTML, CSS a JS + tri malé Vercel funkcie.",
   "scripts": {
-    "dev": "vercel dev"
+    "dev": "vercel dev",
+    "stamp": "node scripts/stamp-assets.mjs"
   },
   "engines": {
     "node": ">=20"

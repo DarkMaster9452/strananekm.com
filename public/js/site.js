@@ -112,7 +112,8 @@
   const fmt = (n) => Math.round(n).toLocaleString(lang === 'sk' ? 'sk-SK' : 'en-GB');
   const hm = (d) => d.toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Bratislava' });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const cvUrl = () => '/cv/' + L.cvFile;
+  const CV_V = '938286cf'; // doplní npm run stamp — nová verzia PDF = nová adresa, žiadna stará kópia z cache
+  const cvUrl = () => '/cv/' + L.cvFile + (CV_V ? '?v=' + CV_V : '');
 
   /* ================= jazyk ================= */
   const renders = [];
