@@ -1,0 +1,83 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/en",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/en/cv",
+      "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/en/work/:path*",
+      "destination": "/en#prace",
+      "permanent": true
+    },
+    {
+      "source": "/en/(guestbook|now)",
+      "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/cv",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "/#prace",
+      "permanent": true
+    },
+    {
+      "source": "/(guestbook|now)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap-index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(img|cv)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
