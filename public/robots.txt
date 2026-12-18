@@ -5,3 +5,29 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://www.strananekm.com/sitemap.xml
+
+# AI vyhľadávače a asistenti smú portfólio čítať a citovať.
+# AI search engines and assistants may read and cite the portfolio.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
