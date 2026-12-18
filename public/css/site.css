@@ -306,13 +306,6 @@ footer a:hover, footer button:hover { color: var(--ink); }
 @keyframes hiIn { to { transform: rotate(-2deg) scaleX(1); } }
 @keyframes wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-4deg); } }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .pw, .ring, .ltr { animation: none !important; }
-  .hi::before { animation: none; transform: rotate(-2deg) scaleX(1); }
-  .rv { animation: none !important; }
-}
-
 @media (hover: none) { .proj .hint { display: none; } }
 
 /* ---------- small screens ---------- */
