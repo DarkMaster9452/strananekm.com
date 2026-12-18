@@ -308,7 +308,7 @@ footer a:hover, footer button:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pw, .ring, .bfly, .btilt, .wl, .wr, .blob, .blobwrap, .ltr { animation: none !important; }
+  .pw, .ring, .ltr { animation: none !important; }
   .hi::before { animation: none; transform: rotate(-2deg) scaleX(1); }
   .rv { animation: none !important; }
 }
@@ -354,7 +354,6 @@ footer a:hover, footer button:hover { color: var(--ink); }
 .flow .cur.press svg { transform: scale(.8); }
 .flow .rip { position: absolute; z-index: 2; width: 7cqw; height: 7cqw; margin: -3.5cqw 0 0 -3.5cqw; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); pointer-events: none; animation: rip .55s ease-out forwards; }
 @keyframes rip { from { transform: scale(.15); opacity: 1; } to { transform: scale(1); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .flow .cur, .flow .rip { display: none; } }
 
 /* logo vedľa názvu projektu */
 .proj h3.has-logo { display: flex; align-items: center; gap: 14px; }
@@ -378,4 +377,3 @@ footer a:hover, footer button:hover { color: var(--ink); }
 .lvl .fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.38) 50%, transparent 70%); transform: translateX(-100%); animation: shine 3.4s ease-in-out infinite; }
 @keyframes shine { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 @media (max-width: 700px) { .orbit { width: 300px; height: 300px; margin: -150px 0 0 -150px; } .orbit.o2 { width: 350px; height: 350px; margin: -175px 0 0 -175px; } }
-@media (prefers-reduced-motion: reduce) { .orbit, .blobwrap::before, .lvl .fill::after, #gTotal.tick { animation: none !important; } }

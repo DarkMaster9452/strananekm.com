@@ -281,7 +281,7 @@
   };
   $$('.flow').forEach((f) => {
     const steps = FLOWS[f.dataset.flow];
-    if (!steps || reduced) return;
+    if (!steps) return;
     const cur = $('.cur', f), dots = $$('.pdots i', f), sts = $$('.st', f);
     let run = 0;
     const sleep = (ms, id) => new Promise((ok, no) => setTimeout(() => (id === run ? ok() : no()), ms));
@@ -407,7 +407,7 @@
     clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2400);
     gSec.classList.remove('shake'); void gSec.offsetWidth; gSec.classList.add('shake');
     clearTimeout(shakeT); shakeT = setTimeout(() => gSec.classList.remove('shake'), 460);
-    if (!reduced) for (let k = 0; k < 28; k++) {
+    for (let k = 0; k < 28; k++) {
       const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 160, sz = 8 + Math.random() * 8;
       particle('sp', '50%', '50%', { width: sz + 'px', height: sz + 'px', background: COLORS[k % 4], '--dx': Math.cos(a) * d + 'px', '--dy': Math.sin(a) * d + 'px' });
     }
@@ -425,7 +425,7 @@
     if (online) pending++;
     try { localStorage.setItem('ms-clicks-v2', String(localTotal() + 1)); } catch (err) {}
     particle('fl', x + 'px', y + 'px', {}).textContent = '+1';
-    if (!reduced) {
+    {
       const n = combo >= 10 ? 9 : 6;
       for (let k = 0; k < n; k++) {
         const a = (Math.PI * 2 * k) / n + Math.random() * 0.5, d = 50 + Math.random() * 60, sz = 6 + Math.random() * 6;
@@ -531,10 +531,9 @@
     drawStars(dt, false);
     sRaf = requestAnimationFrame(starLoop);
   }
-  function startStars() { if (!sRaf && starsOn && !reduced) { sLast = performance.now(); sRaf = requestAnimationFrame(starLoop); } }
-  function pokeStars(amount, big) { starBoost = Math.min(1, starBoost + amount); if (big && !reduced && !shoot) launchShoot(); }
+  function startStars() { if (!sRaf && starsOn) { sLast = performance.now(); sRaf = requestAnimationFrame(starLoop); } }
+  function pokeStars(amount, big) { starBoost = Math.min(1, starBoost + amount); if (big && !shoot) launchShoot(); }
   function tickTotal() {
-    if (reduced) return;
     const el = $('#gTotal'); el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
   }
   new ResizeObserver(seedStars).observe(gSec);
