@@ -84,17 +84,23 @@ export default async function handler(req, res) {
 <p style="font-size:20px;line-height:1.5;margin:0 0 18px">${esc(message)}</p>
 <table style="border-collapse:collapse;font-size:15px">${rows.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#5B5F69">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join('')}</table>
 <p style="font-size:13px;color:#5B5F69;margin:18px 0 0">Stačí odpovedať na tento e-mail — odpoveď pôjde priamo na ${esc(email)}.</p></div>`;
+    const send = (replyTo) => fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from, to: [to], ...(replyTo ? { reply_to: email } : {}),
+        subject: `✈︎ ${name} — ${what}, ${budget}`,
+        text: `${message}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nOdpovedz na tento e-mail a pôjde to priamo na ${email}.`,
+        html,
+      }),
+    });
     try {
-      const r = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from, to: [to], reply_to: email,
-          subject: `✈︎ ${name} — ${what}, ${budget}`,
-          text: `${message}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nOdpovedz na tento e-mail a pôjde to priamo na ${email}.`,
-          html,
-        }),
-      });
+      let r = await send(true);
+      // Resend občas odmietne zvláštnu adresu v reply_to — správa nesmie kvôli tomu zmiznúť.
+      if (r.status === 422 || r.status === 400) {
+        console.error('contact mail rejected with reply_to, retrying without it:', r.status, await r.text());
+        r = await send(false);
+      }
       if (!r.ok) throw new Error(`resend ${r.status}: ${await r.text()}`);
       mailed = true;
     } catch (error) {
