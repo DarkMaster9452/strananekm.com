@@ -11,7 +11,7 @@
     sk: {
       title: 'Martin Straňanek — weby, ktoré fungujú aj vyzerajú',
       navWork: 'Práce', navGame: 'Hra', navContact: 'Kontakt', navCv: 'Životopis', where: 'Žilina', loc: 'Žilina, Slovensko', here: 'Tu som', mapCredit: 'Mapa: Natural Earth · lety:',
-      available: 'Prijímam projekty', role: 'Frontend & full-stack developer',
+      available: 'Mám miesto na ďalší projekt', role: 'Frontend & full-stack developer',
       bioHi: 'Ahoj', bio1: ', som Martin. Mám 18, študujem posledný ročník na SPŠ IT v Kysuckom Novom Meste a popri škole navrhujem a staviam weby aj', bioHl: 'vlastné produkty', bio2: '. Keď práve neprogramujem, som na lyžiach alebo niekde objavujem svet.',
       ctaWrite: 'Napíšte mi', funQ: 'Chcete viac než minimum?', funCta: 'Zahrajte sa', stack: 'Stack a nástroje',
       workTitle: 'Vybraná práca', workSub: 'Prejdite myšou po okne — web sa sám posunie.', screens: 'Obrazovky programu', openSite: 'Otvoriť web', hoverHint: '↳ podržte myš na okne',
@@ -53,7 +53,7 @@
     en: {
       title: 'Martin Straňanek — websites that work and look the part',
       navWork: 'Work', navGame: 'Play', navContact: 'Contact', navCv: 'Résumé', where: 'Žilina', loc: 'Žilina, Slovakia', here: 'I’m here', mapCredit: 'Map: Natural Earth · flights:',
-      available: 'Taking on projects', role: 'Frontend & full-stack developer',
+      available: 'Room for one more project', role: 'Frontend & full-stack developer',
       bioHi: 'Hi', bio1: ', I’m Martin. I’m 18, in my final year at SPŠ IT in Kysucké Nové Mesto, and alongside school I design and build websites and', bioHl: 'my own products', bio2: '. When I’m not coding, I’m on skis or out exploring the world.',
       ctaWrite: 'Message me', funQ: 'Want more than the minimum?', funCta: 'Come play', stack: 'Stack and tools',
       workTitle: 'Selected work', workSub: 'Hover a window — the site scrolls itself.', screens: 'App screens', openSite: 'Open site', hoverHint: '↳ hover the window',
