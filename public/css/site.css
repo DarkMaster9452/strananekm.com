@@ -78,9 +78,9 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2p
 .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .avatar .mono-ini { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); }
 .meta { padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.avail { display: inline-flex; align-items: center; gap: 10px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500; letter-spacing: .02em; padding: 8px 14px 8px 12px; border-radius: 10px; background: var(--ink); color: #FFFFFF; box-shadow: 0 6px 18px -8px rgba(13,14,18,.5); }
+.avail { display: inline-flex; align-items: center; gap: 10px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500; letter-spacing: .02em; padding: 8px 14px 8px 12px; border-radius: 10px; background: var(--lime); color: var(--ink); }
 .avail .dot { position: relative; width: 8px; height: 8px; }
-.avail .dot i { position: absolute; inset: 0; border-radius: 50%; background: var(--lime); }
+.avail .dot i { position: absolute; inset: 0; border-radius: 50%; background: var(--ink); }
 .role { font-size: 15px; color: var(--mute); }
 
 .name { margin: 26px 0 0; font-size: clamp(68px, 13.5vw, 196px); line-height: .84; letter-spacing: -0.03em; font-weight: 800; overflow: hidden; padding-bottom: .06em; }
