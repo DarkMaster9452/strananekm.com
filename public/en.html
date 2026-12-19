@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="preload" href="/img/map.webp?v=e4fbfb87" as="image" type="image/webp">
-<link rel="stylesheet" href="/css/site.css?v=cc3e6dbd">
+<link rel="stylesheet" href="/css/site.css?v=b0c7fcc2">
 <script>/* jazyk podľa cesty ešte pred vykreslením — /en dostane anglický <html lang> hneď */
 if (location.pathname.replace(/\/+$/, '') === '/en') document.documentElement.lang = 'en';</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Martin Straňanek","url":"https://www.strananekm.com/","jobTitle":"Frontend & full-stack developer","email":"mailto:strananekm@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Žilina","addressCountry":"SK","addressRegion":"Žilinský kraj"},"sameAs":["https://github.com/DarkMaster9452","https://www.instagram.com/martin_strananek/"],"description":"Frontend & full-stack developer from Žilina, Slovakia. Designs and builds websites, e-shops and custom systems.","image":"https://www.strananekm.com/img/martin.webp","knowsAbout":["Web design","Frontend development","Full-stack development","E-shopy","Next.js","React","TypeScript"],"knowsLanguage":["sk","en"],"@id":"https://www.strananekm.com/#martin"}</script>
@@ -98,7 +98,7 @@ if (location.pathname.replace(/\/+$/, '') === '/en') document.documentElement.la
 <button type="button" class="bs" data-open-cv data-t="navCv">Résumé</button>
 <a href="https://github.com/DarkMaster9452" target="_blank" rel="noopener" aria-label="GitHub" class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
 <a href="https://www.instagram.com/martin_strananek/" target="_blank" rel="noopener" aria-label="Instagram" class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
-<a href="mailto:strananekm@gmail.com" aria-label="E-mail" class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+<button type="button" class="bi" data-copy-mail="strananekm@gmail.com" aria-label="Copy e-mail" data-t-aria="copyMail"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
 </div>
 </div>
 
@@ -327,7 +327,7 @@ if (location.pathname.replace(/\/+$/, '') === '/en') document.documentElement.la
 <button type="button" class="bs sm" id="again" data-t="again" style="margin-top: 8px">Write again</button>
 </div>
 </div>
-<p class="ormail"><span data-t="orMail">Prefer plain email? Write to</span> <a href="mailto:strananekm@gmail.com">strananekm@gmail.com</a></p>
+<p class="ormail"><span data-t="orMail">Prefer plain email? Write to</span> <button type="button" class="copymail" data-copy-mail="strananekm@gmail.com" aria-label="Copy e-mail" data-t-aria="copyMail">strananekm@gmail.com</button></p>
 </section>
 </main>
 
@@ -335,7 +335,7 @@ if (location.pathname.replace(/\/+$/, '') === '/en') document.documentElement.la
 <div class="wrap">
 <span>© <span id="year">2026</span> Martin Straňanek · <span data-t="made">Designed and built by hand in Slovakia.</span></span>
 <div class="links">
-<a href="https://github.com/DarkMaster9452" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/martin_strananek/" target="_blank" rel="noopener">Instagram</a><a href="mailto:strananekm@gmail.com">E-mail</a><button type="button" data-open-cv data-t="navCv">Résumé</button>
+<a href="https://github.com/DarkMaster9452" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/martin_strananek/" target="_blank" rel="noopener">Instagram</a><button type="button" data-copy-mail="strananekm@gmail.com" aria-label="Copy e-mail" data-t-aria="copyMail">E-mail</button><button type="button" data-open-cv data-t="navCv">Résumé</button>
 </div>
 </div>
 </footer>
@@ -376,6 +376,7 @@ if (location.pathname.replace(/\/+$/, '') === '/en') document.documentElement.la
 </div>
 </div>
 
-<script src="/js/site.js?v=b7c7ef70" defer></script>
+<script src="/js/site.js?v=5d0389c2" defer></script>
+<div class="ctoast" id="copyToast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

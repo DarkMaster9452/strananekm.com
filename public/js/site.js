@@ -10,7 +10,7 @@
   const T = {
     sk: {
       title: 'Martin Straňanek — weby, ktoré fungujú aj vyzerajú',
-      navWork: 'Práce', navGame: 'Hra', navContact: 'Kontakt', navCv: 'Životopis', where: 'Žilina', loc: 'Žilina, Slovensko', here: 'Tu som', mapCredit: 'Mapa: Natural Earth · lety:',
+      navWork: 'Práce', navGame: 'Hra', navContact: 'Kontakt', navCv: 'Životopis', copyMail: 'Skopírovať e-mail', copied: 'E-mail skopírovaný', where: 'Žilina', loc: 'Žilina, Slovensko', here: 'Tu som', mapCredit: 'Mapa: Natural Earth · lety:',
       available: 'Prijímam projekty', role: 'Frontend & full-stack developer',
       bioHi: 'Ahoj', bio1: ', som Martin. Mám 18, študujem posledný ročník na SPŠ IT v Kysuckom Novom Meste a popri škole navrhujem a staviam weby aj', bioHl: 'vlastné produkty', bio2: '. Keď práve neprogramujem, som na lyžiach alebo niekde objavujem svet.',
       ctaWrite: 'Napíšte mi', funQ: 'Chcete viac než minimum?', funCta: 'Zahrajte sa', stack: 'Stack a nástroje',
@@ -52,7 +52,7 @@
     },
     en: {
       title: 'Martin Straňanek — websites that work and look the part',
-      navWork: 'Work', navGame: 'Play', navContact: 'Contact', navCv: 'Résumé', where: 'Žilina', loc: 'Žilina, Slovakia', here: 'I’m here', mapCredit: 'Map: Natural Earth · flights:',
+      navWork: 'Work', navGame: 'Play', navContact: 'Contact', navCv: 'Résumé', copyMail: 'Copy e-mail', copied: 'E-mail copied', where: 'Žilina', loc: 'Žilina, Slovakia', here: 'I’m here', mapCredit: 'Map: Natural Earth · flights:',
       available: 'Taking on projects', role: 'Frontend & full-stack developer',
       bioHi: 'Hi', bio1: ', I’m Martin. I’m 18, in my final year at SPŠ IT in Kysucké Nové Mesto, and alongside school I design and build websites and', bioHl: 'my own products', bio2: '. When I’m not coding, I’m on skis or out exploring the world.',
       ctaWrite: 'Message me', funQ: 'Want more than the minimum?', funCta: 'Come play', stack: 'Stack and tools',
@@ -363,6 +363,19 @@
   /* ---- životopis ---- */
   const cv = $('#cv');
   $$('[data-open-cv]').forEach((b) => b.addEventListener('click', () => openModal(cv)));
+  // E-mail sa nekliká cez mailto: (otváral by systémový dialóg na výber aplikácie), ale kopíruje sa do schránky.
+  let ctT;
+  $$('[data-copy-mail]').forEach((b) => b.addEventListener('click', async () => {
+    const addr = b.dataset.copyMail;
+    try { await navigator.clipboard.writeText(addr); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = addr; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove();
+    }
+    const t = $('#copyToast'); t.textContent = T[lang].copied + ' · ' + addr; t.hidden = false;
+    clearTimeout(ctT); ctT = setTimeout(() => { t.hidden = true; }, 2200);
+  }));
+
   renders.push(() => {
     $('#cvHob').innerHTML = L.cvHobList.map((h) => `<span>${esc(h)}</span>`).join('');
     $('#cvCerts').innerHTML = CERTS.map(([t, by, d, url]) => {

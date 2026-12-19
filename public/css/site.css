@@ -231,7 +231,8 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2p
 .thanks .tt { font-size: clamp(40px, 6vw, 72px); font-weight: 800; letter-spacing: -0.04em; line-height: .95; }
 .thanks p { margin: 0; font-size: 18px; color: var(--ink2); max-width: 560px; }
 .ormail { margin: 18px 0 0; font-size: 15px; color: var(--mute2); }
-.ormail a { color: var(--ink); border-bottom: 1px solid currentColor; }
+.ormail .copymail { cursor: pointer; background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0; font: inherit; color: var(--ink); }
+.ctoast { width: max-content; position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 14px; background: var(--ink); color: #FFF; font-size: 15px; box-shadow: 0 12px 30px -10px rgba(13,14,18,.5); }
 
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--line); }
