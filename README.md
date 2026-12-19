@@ -1,77 +1,145 @@
-# Portfólio — Martin Straňanek
+<div align="center">
 
-Jednostránkové portfólio: živá mapa s lietadlami nad Žilinou, vybraná práca,
-spoločná klikačka a formulár „lietadielko“, ktorý posiela e-maily.
-**Čisté HTML, CSS a JavaScript — bez frameworku a bez buildu.** Nasadené na Verceli.
+# MS. ahoj :)
 
-**Live:** https://www.strananekm.com · anglicky: https://www.strananekm.com/en
+### Martin Straňanek — weby, ktoré fungujú aj vyzerajú.
+
+Frontend & full-stack developer · Žilina, Slovensko · 18 rokov
+
+**[strananekm.com](https://www.strananekm.com)** · **[English version](https://www.strananekm.com/en)** · **[Napíšte mi](mailto:strananekm@gmail.com)**
+
+</div>
 
 ---
+
+## Ahoj, som Martin.
+
+Toto je zdrojový kód môjho portfólia. Mám 18, študujem posledný ročník na SPŠ IT
+v Kysuckom Novom Meste a popri škole navrhujem a staviam weby aj vlastné produkty.
+Keď práve neprogramujem, som na lyžiach alebo niekde objavujem svet.
+
+Stránka nie je len vizitka. Nájdete na nej:
+
+- **Živú mapu** s reálnymi lietadlami nad Žilinou. Prejdite myšou po lietadle a chyťte ho.
+- **Vybranú prácu** — okná projektov, ktoré sa samy posúvajú, keď nad nimi prejdete myšou.
+- **Klikačku**, ktorú hrajú všetci návštevníci naraz. Klikni. Ešte raz. A ešte.
+- **Lietadielko** — kontaktný formulár poskladaný ako veta. Vyplníte medzery a správa mi priletí rovno do e-mailu.
+- **Životopis** v PDF, slovensky aj anglicky. Stiahne sa cez motýľa.
+- **SK / EN** prepínač a samostatnú anglickú stránku pre vyhľadávače.
+
+Všetko je **čisté HTML, CSS a JavaScript. Bez frameworku, bez buildu.**
+Nasadené na Verceli, dáta v Neone, e-maily cez Resend.
+
+---
+
+## Čo je pod kapotou
+
+| | |
+| --- | --- |
+| **Frontend** | HTML · CSS · vanilla JS |
+| **Backend** | tri malé Vercel Functions (Node 20+) |
+| **Databáza** | Neon Postgres |
+| **E-maily** | Resend |
+| **Lietadlá** | [adsb.fi](https://adsb.fi) |
+| **Mapa** | Natural Earth + AWS terrain, Web Mercator, stred Žilina |
+| **Písma** | Bricolage Grotesque · Geist · Geist Mono |
 
 ## Štruktúra
 
 ```
-public/                 všetko, čo sa servíruje (Vercel outputDirectory)
-  index.html            celá stránka; slovenské texty sú priamo v HTML
-  css/site.css          štýly a animácie
-  js/site.js            jazyky SK/EN, mapa, marquee, hra, formulár, životopis, galéria
-  img/map.webp          reliéfna mapa (Natural Earth + AWS terrain), Web Mercator, stred Žilina
-  img/work/             náhľady projektov (desktop + mobil *-m.webp)
-  img/gridservis/       obrazovky programu do galérie
-  cv/                   životopis v PDF (SK aj EN) — sťahuje ho motýľ
+public/                  všetko, čo sa servíruje (Vercel outputDirectory)
+  index.html             celá stránka, slovenské texty priamo v HTML
+  en.html                anglická verzia — generovaná, nikdy ju needituj ručne
+  css/site.css           štýly a animácie
+  js/site.js             jazyky, mapa, marquee, hra, formulár, životopis, galéria
+  img/map.webp           reliéfna mapa
+  img/work/              náhľady projektov (desktop + mobil *-m.webp)
+  img/gridservis/        obrazovky programu do galérie
+  cv/                    životopis v PDF (SK aj EN)
   data/flights-snapshot.json   záloha lietadiel, keď živé dáta nejdú
 api/
-  flights.js            GET  — lietadlá z adsb.fi premietnuté do % mapy (CDN cache 8 s)
-  clicks.js             GET/POST — spoločné počítadlo klikačky v Neone
-  contact.js            POST — správa z formulára → e-mail cez Resend (+ záloha v Neone)
-lib/db.js               pripojenie na Neon, hash IP
-vercel.json             /en → index.html, presmerovania starých adries, hlavičky
+  flights.js             GET   lietadlá z adsb.fi premietnuté do % mapy (CDN cache 8 s)
+  clicks.js              GET/POST   spoločné počítadlo klikačky
+  contact.js             POST  správa z formulára → e-mail + záloha v databáze
+lib/db.js                pripojenie na Neon, hash IP
+scripts/                 stamp-assets.mjs, build-en.mjs
+vercel.json              /en, presmerovania starých adries, hlavičky
 ```
 
-Jazyk: `/` je slovenčina, `/en` angličtina (ten istý `index.html`, jazyk vyberie
-`js/site.js` podľa cesty). Všetky preklady sú v objekte `T` na začiatku `site.js`;
-prvky so `data-t="kľúč"` sa pri prepnutí prepíšu.
+**Jazyky.** `/` je slovenčina, `/en` angličtina. Preklady sú v objekte `T` na začiatku
+`site.js`, prvky s `data-t="kľúč"` sa pri prepnutí prepíšu. `npm run stamp` z nich
+vyrobí `public/en.html` s vlastným titulkom, popisom a canonical, takže vyhľadávače
+ju nepovažujú za duplikát slovenskej.
 
-## Premenné prostredia (Vercel → Settings → Environment Variables)
+---
 
-| premenná | načo |
-| --- | --- |
-| `RESEND_API_KEY` | e-maily z formulára (resend.com → API Keys) |
-| `CONTACT_TO` | kam správy chodia — predvolene `strananekm@gmail.com`, netreba nastavovať |
-| `CONTACT_FROM` | odosielateľ; bez overenej domény v Resende nechaj `Portfólio <onboarding@resend.dev>` — vtedy Resend doručí len na e-mail tvojho Resend účtu |
-| `DATABASE_URL` | Neon Postgres — počítadlo klikačky + záloha správ a limit 1 správa / 10 min z jednej IP |
-| `IP_SALT` | soľ na hash IP (stará `GUESTBOOK_SALT` funguje tiež) |
-
-Tabuľky `click_counter` a `contact_messages` si API vytvoria samy pri prvom dotaze.
-Bez `DATABASE_URL` hra beží len v prehliadači návštevníka; bez `RESEND_API_KEY`
-sa správy iba ukladajú do databázy.
-
-Reset klikačky: `update click_counter set total = 0 where id = 1;`
-Správy: `select created_at, name, email, message from contact_messages order by created_at desc;`
-
-## Lokálne spustenie
+## Spustenie u seba
 
 ```bash
 npm install
+```
+
+```bash
 npx vercel dev
 ```
 
-Stránka sama osebe ide otvoriť aj cez ľubovoľný statický server nad `public/`
-(bez API: mapa vtedy ukáže zálohu lietadiel a hra počíta len lokálne).
+Stránka ide otvoriť aj cez ľubovoľný statický server nad `public/`. Bez API vtedy
+mapa ukáže zálohu lietadiel a hra počíta len lokálne.
 
-## Po zmene CSS, JS, obrázkov alebo PDF
+### Po zmene CSS, JS, obrázkov alebo PDF
 
 ```bash
 npm run stamp
 ```
 
-Skript pripíše k odkazom v `index.html` (a k PDF v `site.js`) verziu podľa obsahu
-súboru (`site.css?v=…`). Zmenený súbor tak dostane novú adresu a prehliadače
-nepoužijú starú kópiu z cache.
+Pripíše k odkazom verziu podľa obsahu súboru (`site.css?v=…`), aby prehliadače
+nepoužili starú kópiu z cache, a znovu vygeneruje `en.html`.
 
-## Lietadlá
+---
 
-`api/flights.js` sa pýta otvoreného API [adsb.fi](https://adsb.fi) (okruh 250 NM
-okolo Žiliny), vyhodí lietadlá na zemi a pod 1000 ft a pre každé vráti polohu
-a rýchlosť v % mapy. Prehliadač sa pýta každých 10 s, kým je mapa na obrazovke,
-a medzi dotazmi lietadlá plynulo posúva po ich kurze.
+## Premenné prostredia
+
+Vercel → Settings → Environment Variables. Vzor je v `.env.example`.
+
+| premenná | načo |
+| --- | --- |
+| `RESEND_API_KEY` | e-maily z formulára (resend.com → API Keys) |
+| `CONTACT_TO` | kam správy chodia, predvolene `strananekm@gmail.com`, netreba nastavovať |
+| `CONTACT_FROM` | odosielateľ; bez overenej domény nechaj `Portfólio <onboarding@resend.dev>`, vtedy Resend doručí len na e-mail tvojho Resend účtu |
+| `DATABASE_URL` | Neon Postgres: počítadlo klikačky, záloha správ a limit 1 správa / 10 min z jednej IP |
+| `IP_SALT` | soľ na hash IP (stará `GUESTBOOK_SALT` funguje tiež) |
+
+Tabuľky `click_counter` a `contact_messages` si API vytvorí samo pri prvom dotaze.
+Bez `DATABASE_URL` hra beží len v prehliadači návštevníka, bez `RESEND_API_KEY`
+sa správy iba ukladajú do databázy.
+
+```sql
+-- reset klikačky
+update click_counter set total = 0 where id = 1;
+
+-- správy z formulára
+select created_at, name, email, message from contact_messages order by created_at desc;
+```
+
+---
+
+## Lietadlá, ako to funguje
+
+`api/flights.js` sa pýta otvoreného API adsb.fi (okruh 250 NM okolo Žiliny),
+vyhodí lietadlá na zemi a pod 1000 ft a pre každé vráti polohu a rýchlosť v % mapy.
+Prehliadač sa pýta každých 10 s, kým je mapa na obrazovke, a medzi dotazmi lietadlá
+plynulo posúva po ich kurze. Keď živé dáta nejdú, nastúpi `flights-snapshot.json`.
+
+---
+
+<div align="center">
+
+**Chcete viac než minimum? Zahrajte sa →** [strananekm.com](https://www.strananekm.com)
+
+Radšej klasicky? Píšte na [strananekm@gmail.com](mailto:strananekm@gmail.com)
+
+[GitHub](https://github.com/DarkMaster9452) · [Instagram](https://www.instagram.com/martin_strananek/)
+
+© 2026 Martin Straňanek · Ručne navrhnuté a postavené na Slovensku.
+
+</div>
