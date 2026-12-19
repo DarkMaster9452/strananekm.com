@@ -166,7 +166,26 @@
     $('#tipCs').textContent = p.cs;
     $('#tipDs').textContent = [p.desc, p.reg].filter(Boolean).join(' · ');
     $('#tipNm').textContent = fmt(p.alt) + ' m · ' + fmt(p.spd) + ' km/h · ' + Math.round(p.hdg) + '°';
+    const rt = $('#tipRt'); rt.hidden = true; rt.textContent = '';
     tip.hidden = false;
+    loadRoute(p.cs).then((r) => {
+      if (!r || hovered !== p) return;
+      const part = (a) => [a.iata || a.icao, a.city].filter(Boolean).join(' ');
+      rt.textContent = part(r.from) + ' → ' + part(r.to);
+      rt.hidden = false;
+    });
+  }
+  // Trasa letu (odkiaľ → kam) sa dotiahne až po kliknutí na lietadlo a zapamätá si.
+  const routes = new Map();
+  function loadRoute(cs) {
+    if (!/^[A-Z]{3}[0-9][A-Z0-9]{0,4}$/.test(cs)) return Promise.resolve(null); // bez čísla letu (súkromné, vojenské) trasa nie je
+    if (!routes.has(cs)) {
+      routes.set(cs, fetch('/api/route?cs=' + encodeURIComponent(cs))
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((d) => (d && d.route && d.route.from && d.route.to ? d.route : null))
+        .catch(() => { routes.delete(cs); return null; }));
+    }
+    return routes.get(cs);
   }
   function hideTip() { if (hovered) hovered.el.classList.remove('on'); hovered = null; tip.hidden = true; }
 
