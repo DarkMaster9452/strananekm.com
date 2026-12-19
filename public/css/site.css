@@ -36,7 +36,13 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2p
 .lang[data-lang="en"] .knob { left: 47px; }
 .lang button { position: relative; cursor: pointer; width: 44px; height: 34px; border: 0; background: none; font-size: 13px; font-weight: 500; color: var(--mute); transition: color .3s; }
 .lang button[aria-pressed="true"] { color: #FFFFFF; }
-@media (max-width: 560px) { .top .navl { display: none; } .top .navl.cvl { display: inline; } }
+@media (max-width: 560px) {
+  /* 1. riadok: logo + jazyk, 2. riadok: všetky odkazy (aj Práce/Hra/Kontakt) */
+  .top nav { gap: 0 20px; padding-top: 8px; padding-bottom: 2px; }
+  .top .lang { order: 2; }
+  .top nav::after { content: ""; order: 3; flex-basis: 100%; height: 0; }
+  .top .navl { order: 4; font-size: 15px; padding: 12px 0; }
+}
 
 /* ---------- hero map ---------- */
 .hero { position: relative; padding-top: 20px; }
@@ -236,6 +242,7 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2p
 footer { border-top: 1px solid var(--line); }
 footer .wrap { padding-top: 26px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 14px; color: var(--mute2); }
 footer .links { display: flex; flex-wrap: wrap; gap: 18px; }
+@media (max-width: 560px) { footer .links { gap: 0 20px; } footer .links a, footer .links button { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; } }
 footer button { cursor: pointer; background: none; border: 0; padding: 0; }
 footer a:hover, footer button:hover { color: var(--ink); }
 
